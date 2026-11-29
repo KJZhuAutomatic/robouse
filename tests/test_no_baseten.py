@@ -292,7 +292,7 @@ def test_run_checks_the_model_before_any_trial(tmp_path, monkeypatch, capsys, no
     assert "no price for glm-5.3" in run("--harness", "mini-swe-agent")
     monkeypatch.setenv("ROBOUSE_SPEND_CAP_USD", "0")
     err = run("--harness", "codex", "--model", "glm/glm-5.3")
-    assert "glm does not" in err and "Codex runs on its own model, gpt-6-astra" in err  # and what to run instead
+    assert "glm does not" in err and "Codex runs on its own model, gpt-6.2-astra" in err  # and what to run instead
     # a baseten/ model is history, refused for a new run although BASETEN_API_KEY is set (no_provider_env)
     for h in ("mini-swe-agent", "dimcode", "claude-code", "codex", "show-harness"):
         err = run("--harness", h, "--model", "baseten/zai-org/GLM-5.3")

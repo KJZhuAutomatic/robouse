@@ -12,7 +12,7 @@ Robo Use 0.6.1.
 | `openrouter/elorian/glimpse` (Elorian's Glimpse), `openrouter/google/gemini-4-argon` · `claude-code`, `mini-swe-agent`, `dimcode` | `OPENROUTER_API_KEY`; Python 3.12 or newer and `pip install 'robouse[llm]'` |
 | `glm/glm-5.3`, `gemini/gemini-4-argon` · `kinex` | Kinex 1.0.0 with Node 22.19 or newer, and Kinex's Python environment ([Run agents and VLAs](run-agents.md#kinex)); the model's settings and the model gateway, as above |
 | `claude-sonnet-5` · `claude-code` | `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` |
-| `gpt-6-astra` · `codex` | `OPENAI_API_KEY` or a `codex login` |
+| `gpt-6.2-astra` · `codex` | `OPENAI_API_KEY` or a `codex login` |
 | VLA presets · `vla` | a policy server, usually on a GPU |
 | `allenai/MolmoAct2-LIBERO-LeRobot` · `molmoact2` | a policy server on a GPU |
 | `dreamlabs/dream-1-beta`, `dreamlabs/dream-1-beta-flash` · `dream` | a Dream Labs API key and Dream's client library; runs the `yam` suite, which needs its own virtualenv ([Suites](suites.md)) |

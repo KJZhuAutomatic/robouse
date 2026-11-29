@@ -58,7 +58,7 @@ SETUP_HINTS = {
 # the model a harness runs when none is given; show-harness has none, since its model must read the camera images
 DEFAULT_MODELS = {
     "claude-code": "claude-sonnet-5",
-    "codex": "gpt-6-astra",
+    "codex": "gpt-6.2-astra",
     "gemini-cli": "gemini-4-argon",
     "mini-swe-agent": ZAI_CODING_PLAN_MODEL,
     "dimcode": ZAI_CODING_PLAN_MODEL,

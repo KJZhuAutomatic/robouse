@@ -240,7 +240,7 @@ def _codex(model, prompt, workspace, task, env, prefix: str = PROMPT_PREFIX) -> 
         launch = _gateway_launch(gw, ref, _codex_cmd(prompt, gw.model, workspace, cfg, prefix), env)
         launch.stop = _removing(home, launch.stop)
         return launch
-    m = (model or "gpt-6-astra").removeprefix("openai/")
+    m = (model or models.DEFAULT_MODELS["codex"]).removeprefix("openai/")
     key = os.environ.get("OPENAI_API_KEY", "")
     env["CODEX_HOME"] = home = credentials.clean_codex_home(api_key=key)
     if key:
