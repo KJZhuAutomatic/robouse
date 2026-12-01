@@ -73,6 +73,60 @@ GR00T N1.7 loads its backbone weights from the checkpoint and its processor file
 
 Not run: openpi `pi0_fast_libero` (failed its first LIBERO task on Robo Use and 0 of 7 in openpi's own evaluator on the same server; the remaining trials hit server timeouts, so no result is published); X-VLA (`lerobot/xvla-libero` needs LIBERO's absolute-pose control mode, Robo Use's tasks use the standard delta controller); LaWAM (`jialei02/lawam-libero-sft-lerobot`: the server hung on `/act` with the GPU idle); ACT and Diffusion (their gym-aloha and PushT tasks are not hosted); WALL-OSS, EO-1, FLUX 3 Action, Multitask DiT (no public checkpoint for a hosted benchmark); LingBot-VA and FastWAM (LIBERO checkpoints, not run within the GPU budget).
 
+## EVO1 on a local RTX 3090
+
+Run the following from the repository root with the prepared LeRobot environment and offline Hugging Face cache under `.cache/evo1-3090/`. The environment uses LeRobot `e0d50211` and its locked `evo1` dependencies. The launcher uses `zuoxingdong/evo1_libero@515921f4` and `OpenGVLab/InternVL3-1B-hf@014c0583`. It listens on `127.0.0.1:8000` and defaults to GPU 0. Check that the selected GPU and port are free before starting it.
+
+```bash
+mkdir -p runs/vla/evo1
+tmux -L robouse-evo1 has-session -t evo1 2>/dev/null ||
+  tmux -L robouse-evo1 new-session -d -s evo1 -c "$PWD" \
+    'exec tools/ops/serve_evo1.sh >> runs/vla/evo1/server.log 2>&1'
+curl --noproxy '*' -fsS --retry 180 --retry-connrefused --retry-delay 5 http://127.0.0.1:8000/health
+```
+
+Once the weights are loaded, `/health` reports the policy snapshot, `mode=libero` and `n_action_steps=10`. Each chunk contains ten seven-dimensional actions. The launcher uses bfloat16 mixed precision, eager attention and the checkpoint's binary gripper mapping at zero. [EVO1 checkpoint settings](https://huggingface.co/zuoxingdong/evo1_libero/blob/515921f4a2c1d3f3ad523721eafa26fdf2af315b/README.md)
+
+On this host, run a simulator episode with the installed LIBERO runner, bubblewrap and software rendering.
+
+```bash
+PATH="/home/miniconda3/robouse-envs/robouse-libero/bin:$PWD/.cache/molmoact2-3090/bubblewrap/root/usr/bin:$PATH" \
+  MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa LIBERO_CONFIG_PATH=/root/.libero ROBOUSE_SANDBOX=1 \
+  no_proxy=127.0.0.1,localhost ROBOUSE_VLA_URL=http://127.0.0.1:8000 robouse run --engine local \
+  --task libero-spatial-1 --harness vla --model lerobot/evo1_libero --out runs/vla/evo1/trials
+```
+
+To stop this service, run `tmux -L robouse-evo1 kill-session -t evo1`.
+
+On 2026-12-01 the local server returned finite 10 × 7 action chunks for recorded LIBERO observations. The sandboxed `vla` harness solved `libero-spatial-1` in 102 steps and `libero-object-0` in 140 steps. Both verifiers awarded reward 1. The HTTP responses and trial records are under `runs/vla/evo1/deployment-20261201/acceptance-hf2vp0m7/`.
+
+## VLA-JEPA on a local RTX 3090
+
+From the repository root, use the prepared environment under `.cache/vla-jepa-3090/env`. It uses LeRobot `e0d50211` and the `vla_jepa` dependencies from its `uv.lock`. The launcher loads the LIBERO policy, Qwen3-VL backbone and V-JEPA2 encoder from pinned local snapshots under `.cache/vla-jepa-3090/huggingface` with Hugging Face offline. It defaults to GPU 0 and `127.0.0.1:8000`. Use `CUDA_VISIBLE_DEVICES` and `VLA_JEPA_PORT` to select another GPU and port. [LIBERO checkpoint settings](https://huggingface.co/lerobot/VLA-JEPA-LIBERO/blob/735d9f692981e286ade093b5046627eda876e5d0/config.json)
+
+```bash
+mkdir -p runs/vla/vla-jepa
+tmux -L robouse-vla-jepa has-session -t vla-jepa 2>/dev/null ||
+  tmux -L robouse-vla-jepa new-session -d -s vla-jepa -c "$PWD" \
+    'exec tools/ops/serve_vla_jepa.sh >> runs/vla/vla-jepa/server.log 2>&1'
+curl --noproxy '*' -fsS --retry 180 --retry-connrefused --retry-delay 5 http://127.0.0.1:8000/health
+```
+
+Check that `/health` names the `VLA-JEPA-LIBERO` snapshot at `735d9f69` and reports `mode=libero` and `n_action_steps=7`. The preset sends the agent and wrist camera images and applies the seven actions in each chunk. On this host, run one LIBERO episode with the installed simulator and software rendering.
+
+```bash
+PATH="/home/miniconda3/robouse-envs/robouse-libero/bin:$PWD/.cache/molmoact2-3090/bubblewrap/root/usr/bin:$PATH" \
+  MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa LIBERO_CONFIG_PATH=/root/.libero ROBOUSE_SANDBOX=1 \
+  no_proxy=127.0.0.1,localhost ROBOUSE_VLA_URL=http://127.0.0.1:8000 robouse run --engine local \
+  --task libero-spatial-1 --harness vla --model lerobot/vla_jepa_libero --out runs/vla/vla-jepa/trials
+```
+
+To stop the service, run `tmux -L robouse-vla-jepa kill-session -t vla-jepa`.
+
+At this revision the loader reports five extra checkpoint keys. Four belong to unused video-predictor layers. The fifth is Qwen's tied input embedding, whose saved tensor is byte-identical to the language-model head. The loader reported zero missing keys.
+
+On 2026-12-01, a recorded LIBERO observation produced finite 7 × 7 actions before and after reset. The local sandboxed harness solved `libero-spatial-1` in 102 steps and `libero-object-0` in 127 steps. Both verifiers awarded reward 1. The HTTP responses, trial traces and scores are under `runs/vla/vla-jepa/deployment-20261201/acceptance-do133o6r/`.
+
 ## What was tested
 
 - `tools/ops/vla_dogfood.sh`: mock policy servers built on the upstream libraries (msgpack, msgpack-numpy, websockets, pyzmq, json-numpy; `tests/vla_mock_servers.py`) on every wire, end to end through the sandboxed harness: openpi, OpenVLA and http-json replay a LIBERO demonstration through the wire and solve `libero-10-0`; XPolicyLab solves `real-metal-reach` and GR00T solves `real-so101-reach` on the hardware-in-the-loop mock. 5/5. The observations the servers received had the expected keys, shapes and dtypes (e.g. openpi `observation/image uint8[224, 224, 3]`, GR00T `video.front uint8[1, 1, 224, 224, 3]`).

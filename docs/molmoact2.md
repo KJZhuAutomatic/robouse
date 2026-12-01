@@ -78,6 +78,25 @@ MUJOCO_GL=cgl .venv/bin/python -m robouse.cli run-many --tasks tasks --task-list
 
 The config shim is the same as before: drop `enable_lora_vlm`, `enable_lora_action_expert`, `train_action_expert_only` and `model_dtype` from the checkpoint's `config.json`, and set `dtype=bfloat16` and `train_mode_vlm=fft`. The weights are unchanged. The preview token is passed to the client in its environment and is not written to trial directories. Any server reachable over HTTP works, including a local GPU at `http://127.0.0.1:8000`.
 
+### Local RTX 3090 deployment
+
+The local launcher uses the prepared environment and offline checkpoints in `.cache/molmoact2-3090/`. It runs the shared [LeRobot HTTP server](../src/robouse/harnesses/vla/lerobot_server.py) on GPU 0. The LIBERO policy, base model and FAST tokenizer are pinned to `f0c5a956`, `0d24a92b` and `d45593b4`. The deployment's `huggingface/SHA256SUMS` covers all three snapshots.
+
+Run these from the repository root to start the prepared service and check readiness. Initial loading from shared storage can take several minutes.
+
+```bash
+mkdir -p runs/vla/molmoact2
+tmux -L robouse-molmoact2 has-session -t molmoact2 2>/dev/null ||
+  tmux -L robouse-molmoact2 new-session -d -s molmoact2 -c "$PWD" \
+    'exec bash tools/ops/serve_molmoact2.sh >> runs/vla/molmoact2/server.log 2>&1'
+export ROBOUSE_MOLMOACT2_URL=http://127.0.0.1:8000
+curl --noproxy '*' -fsS "$ROBOUSE_MOLMOACT2_URL/health"
+```
+
+The ready response reports `mode=libero`, `n_action_steps=10` and the local MolmoAct2 policy checkpoint. Stop this instance with `tmux -L robouse-molmoact2 kill-session -t molmoact2`.
+
+The 2026-12-01 deployment returned finite `[10, 7]` action chunks on recorded LIBERO images. Resetting reproduced the first chunk exactly. Under Linux bubblewrap, the local `molmoact2` harness solved `libero-spatial-1` in 105 steps and `libero-object-0` in 132. Each verifier returned reward 1. The HTTP responses, episode traces and verifier results are under `runs/vla/molmoact2/deployment-20261201/acceptance-trk_fowi/`.
+
 ### Zero-shot mapping (other suites)
 
 Tasks, listed in `task-lists/molmoact2-zero-shot.txt`:
