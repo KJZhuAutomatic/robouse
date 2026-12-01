@@ -16,6 +16,7 @@ action queue), so the actions returned are the ones lerobot-eval would apply bet
 
 Usage (arguments after `--` are lerobot-eval's):
   Use --host 127.0.0.1 for an SSH-tunneled service (default: 0.0.0.0).
+  Use --tokenizer-path DIR to load a local text tokenizer with a pretrained processor pipeline.
   python lerobot_server.py --port 8000 -- --policy.path=HuggingFaceVLA/smolvla_libero --policy.device=cpu \
       --env.type=libero --env.task=libero_10 \
       --env.camera_name_mapping='{"agentview_image":"image","robot0_eye_in_hand_image":"image2"}'
@@ -31,12 +32,18 @@ import threading
 import time
 from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
 import numpy as np
 import torch
 from PIL import Image
 
 HOST, PORT, JOINT = "0.0.0.0", 8000, False
+TOKENIZER_PATH = None
+if "--tokenizer-path" in sys.argv:
+    i = sys.argv.index("--tokenizer-path")
+    TOKENIZER_PATH = str(Path(sys.argv[i + 1]).resolve(strict=True))
+    del sys.argv[i : i + 2]
 if "--host" in sys.argv:
     i = sys.argv.index("--host")
     HOST = sys.argv[i + 1]
@@ -181,13 +188,16 @@ def main(cfg: EvalPipelineConfig) -> None:
     set_seed(cfg.seed)
     policy = make_policy(cfg=cfg.policy, env_cfg=cfg.env, rename_map=cfg.rename_map)
     policy.eval()
+    overrides = {
+        "device_processor": {"device": str(policy.config.device)},
+        "rename_observations_processor": {"rename_map": cfg.rename_map},
+    }
+    if TOKENIZER_PATH:
+        overrides["tokenizer_processor"] = {"tokenizer_name": TOKENIZER_PATH}
     pre, post = make_pre_post_processors(
         policy_cfg=cfg.policy,
         pretrained_path=cfg.policy.pretrained_path,
-        preprocessor_overrides={
-            "device_processor": {"device": str(policy.config.device)},
-            "rename_observations_processor": {"rename_map": cfg.rename_map},
-        },
+        preprocessor_overrides=overrides,
     )
     env_pre = env_post = None
     if not JOINT:

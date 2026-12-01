@@ -73,6 +73,50 @@ GR00T N1.7 loads its backbone weights from the checkpoint and its processor file
 
 Not run: openpi `pi0_fast_libero` (failed its first LIBERO task on Robo Use and 0 of 7 in openpi's own evaluator on the same server; the remaining trials hit server timeouts, so no result is published); X-VLA (`lerobot/xvla-libero` needs LIBERO's absolute-pose control mode, Robo Use's tasks use the standard delta controller); LaWAM (`jialei02/lawam-libero-sft-lerobot`: the server hung on `/act` with the GPU idle); ACT and Diffusion (their gym-aloha and PushT tasks are not hosted); WALL-OSS, EO-1, FLUX 3 Action, Multitask DiT (no public checkpoint for a hosted benchmark); LingBot-VA and FastWAM (LIBERO checkpoints, not run within the GPU budget).
 
+## LeRobot π0 on a local RTX 3090
+
+The `lerobot/pi0_libero` preset uses LeRobot `e0d50211` with the `pi` extra and the LIBERO checkpoint at `45dcc8fc`. The launcher uses the checkpoint's bfloat16 precision, disables training-time gradient checkpointing and compilation, and executes ten actions from each predicted 50-step chunk. [Official π0 checkpoint](https://huggingface.co/lerobot/pi0_libero_finetuned_v044/tree/45dcc8fc0e02601c8ccf0554fbd1d26a55070c1f)
+
+To prepare a fresh cache, run these commands from the repository root with `uv` on your path. The preparation script builds the fast tokenizer from Google Research's public SentencePiece file and verifies all five tokenizer assets against `google/paligemma-3b-pt-224@35e4f464`. It adds a local `config.json` so Transformers 5 can select the PaliGemma tokenizer offline. [Google Research tokenizer](https://google-research.github.io/big_vision/big_vision/configs/proj/paligemma/)
+
+```bash
+pi0_root="$PWD/.cache/pi0-3090"
+mkdir -p "$pi0_root"
+git clone https://github.com/huggingface/lerobot.git "$pi0_root/lerobot"
+git -C "$pi0_root/lerobot" checkout --detach e0d50211ef236143ae867228662b7dfaba554f02
+UV_PROJECT_ENVIRONMENT="$pi0_root/env" uv sync --project "$pi0_root/lerobot" \
+  --python 3.12 --locked --extra pi --no-default-groups
+HF_HOME="$pi0_root/huggingface" "$pi0_root/env/bin/hf" download lerobot/pi0_libero_finetuned_v044 \
+  --revision 45dcc8fc0e02601c8ccf0554fbd1d26a55070c1f
+uv run --script tools/setup/prepare_pi0_tokenizer.py --out "$pi0_root/paligemma-tokenizer"
+```
+
+To start the prepared service offline, use a dedicated tmux session. The default endpoint is `127.0.0.1:8000` on GPU 0. Set `PI0_PORT`, `CUDA_VISIBLE_DEVICES` or `PI0_ROOT` to select a different port, GPU or prepared cache.
+
+```bash
+mkdir -p runs/vla/pi0
+tmux -L robouse-pi0 has-session -t pi0 2>/dev/null ||
+  tmux -L robouse-pi0 new-session -d -s pi0 -c "$PWD" \
+    'exec tools/ops/serve_pi0.sh >> runs/vla/pi0/server.log 2>&1'
+until curl --noproxy '*' --max-time 5 -fs http://127.0.0.1:8000/health; do
+  tmux -L robouse-pi0 has-session -t pi0 2>/dev/null || { tail -30 runs/vla/pi0/server.log; break; }
+  sleep 5
+done
+```
+
+Check that the current startup log contains `All keys loaded successfully!` and that `/health` identifies the pinned snapshot, `mode=libero` and `n_action_steps=10`. The following command runs one simulator episode using the installed LIBERO environment on this host.
+
+```bash
+PATH="/home/miniconda3/robouse-envs/robouse-libero/bin:$PWD/.cache/molmoact2-3090/bubblewrap/root/usr/bin:$PATH" \
+  MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa LIBERO_CONFIG_PATH=/root/.libero ROBOUSE_SANDBOX=1 \
+  no_proxy=127.0.0.1,localhost ROBOUSE_VLA_URL=http://127.0.0.1:8000 robouse run --engine local \
+  --task libero-spatial-1 --harness vla --model lerobot/pi0_libero --out runs/vla/pi0/trials
+```
+
+Stop the service with `tmux -L robouse-pi0 kill-session -t pi0`.
+
+On 2026-12-01 the RTX 3090 loaded all π0 checkpoint keys offline. A recorded LIBERO observation produced finite 10 × 7 action chunks. Server latency was 28.628 s on the first request and 0.311 s on the second. After reset, the next chunk was numbered 1 and took 0.304 s. Two local bubblewrap trials ran through the `vla` harness. `libero-spatial-1` succeeded in 111 steps with reward 1. `libero-object-0` ended after 279 steps with reward 0. The HTTP responses, verifier results and traces are under `runs/vla/pi0/deployment-20261201/acceptance-gk34n0au/`.
+
 ## EVO1 on a local RTX 3090
 
 Run the following from the repository root with the prepared LeRobot environment and offline Hugging Face cache under `.cache/evo1-3090/`. The environment uses LeRobot `e0d50211` and its locked `evo1` dependencies. The launcher uses `zuoxingdong/evo1_libero@515921f4` and `OpenGVLab/InternVL3-1B-hf@014c0583`. It listens on `127.0.0.1:8000` and defaults to GPU 0. Check that the selected GPU and port are free before starting it.
