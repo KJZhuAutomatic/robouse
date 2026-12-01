@@ -15,6 +15,7 @@ One /act call runs select_action n_action_steps times (the first call predicts a
 action queue), so the actions returned are the ones lerobot-eval would apply between two observations.
 
 Usage (arguments after `--` are lerobot-eval's):
+  Use --host 127.0.0.1 for an SSH-tunneled service (default: 0.0.0.0).
   python lerobot_server.py --port 8000 -- --policy.path=HuggingFaceVLA/smolvla_libero --policy.device=cpu \
       --env.type=libero --env.task=libero_10 \
       --env.camera_name_mapping='{"agentview_image":"image","robot0_eye_in_hand_image":"image2"}'
@@ -35,7 +36,11 @@ import numpy as np
 import torch
 from PIL import Image
 
-PORT, JOINT = 8000, False
+HOST, PORT, JOINT = "0.0.0.0", 8000, False
+if "--host" in sys.argv:
+    i = sys.argv.index("--host")
+    HOST = sys.argv[i + 1]
+    del sys.argv[i : i + 2]
 if "--port" in sys.argv:
     i = sys.argv.index("--port")
     PORT = int(sys.argv[i + 1])
@@ -199,8 +204,8 @@ def main(cfg: EvalPipelineConfig) -> None:
         model=str(cfg.policy.pretrained_path),
         n=int(policy.config.n_action_steps),
     )
-    logging.info("LeRobot policy server ready on port %d (%s, n_action_steps=%d)", PORT, STATE["model"], STATE["n"])
-    ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
+    logging.info("LeRobot policy server ready on %s:%d (%s, n_action_steps=%d)", HOST, PORT, STATE["model"], STATE["n"])
+    ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
 
 
 if __name__ == "__main__":
