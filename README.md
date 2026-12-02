@@ -139,6 +139,7 @@ The [CHANGELOG](https://github.com/benchflow-ai/robouse/blob/main/CHANGELOG.md) 
 - [Run agents and VLAs](https://robouse.ai/docs/run-agents/), and [run a suite or dataset](https://robouse.ai/docs/run-a-suite/) with BenchFlow's `bench`
 - [Write or compose a task](https://robouse.ai/docs/write-a-task/) and the [task.md reference](https://robouse.ai/docs/task-format/)
 - [Published runs](https://robouse.ai/runs/)
+- [Research workspace](research-site/README.md) for machine-local experiment evidence, baseline tracking and study designs.
 
 ## Community
 

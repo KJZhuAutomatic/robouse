@@ -1,0 +1,634 @@
+{
+  "environments": [
+    {
+      "id": "env-robouse",
+      "title": "Robo Use 主环境",
+      "status": "已部署",
+      "summary": "运行 CLI、裁判与原生仿真套件。",
+      "evidence": [
+        "runs/environment/packages.json",
+        "runs/environment/restore-verification.log"
+      ],
+      "fields": {
+        "类型": "系统主环境",
+        "解释器": "Python 3.12.16",
+        "关键依赖": "robouse 0.6.1 · mujoco 3.3.0 · metaworld 3.1.1 · gymnasium-robotics 1.4.2",
+        "包清单": "51 个已安装包，与恢复清单逐项比对一致。",
+        "核对日期": "2026-12-01"
+      }
+    },
+    {
+      "id": "env-libero",
+      "title": "LIBERO",
+      "status": "已部署",
+      "summary": "运行 LIBERO、LIBERO-90 与 LIBERO-PRO，提供基准任务的相机观测和闭环评测。",
+      "evidence": [
+        "runs/environment/packages.json",
+        "runs/environment/restore-verification.log"
+      ],
+      "fields": {
+        "类型": "仿真环境",
+        "解释器": "Python 3.12.16",
+        "关键依赖": "hf-libero 0.1.4 · robosuite 1.4.0 · mujoco 3.3.0",
+        "包清单": "55 个已安装包，与恢复清单逐项比对一致。",
+        "核对日期": "2026-12-01"
+      }
+    },
+    {
+      "id": "env-capx-libero",
+      "title": "CaP-X LIBERO",
+      "status": "已部署",
+      "summary": "运行基于 LIBERO-PRO 场景的 CaP-X 任务和逆运动学求解器。",
+      "evidence": [
+        "docs/superpowers/plans/2026-11-30-capx-libero-environment.md",
+        "runs/environment/packages.json",
+        "runs/environment/restore-verification.log"
+      ],
+      "fields": {
+        "类型": "仿真 worker",
+        "解释器": "Python 3.12.13",
+        "关键依赖": "libero 0.1.0 · mujoco 3.5.0 · robosuite 1.4.0 · jax 0.4.29",
+        "包清单": "112 个已安装包，与恢复清单逐项比对一致。",
+        "核对日期": "2026-12-01",
+        "安装验收文档记录": "8/8 个 Oracle 任务通过。独立验收目录已清理。"
+      }
+    },
+    {
+      "id": "env-capx",
+      "title": "CaP-X",
+      "status": "已部署",
+      "summary": "重建单臂与双臂 Panda 场景，通过 PyRoKi 求解逆运动学。",
+      "evidence": [
+        "docs/superpowers/plans/2026-11-30-capx-environment.md",
+        "runs/environment/packages.json",
+        "runs/environment/restore-verification.log"
+      ],
+      "fields": {
+        "类型": "仿真 worker",
+        "解释器": "Python 3.12.13",
+        "关键依赖": "robosuite 1.5.1 · mujoco 3.5.0 · jax 0.4.29",
+        "包清单": "88 个已安装包，与恢复清单逐项比对一致。",
+        "核对日期": "2026-12-01"
+      }
+    },
+    {
+      "id": "env-dexjoco",
+      "title": "DexJoCo",
+      "status": "已部署",
+      "summary": "加载灵巧操作场景、演示轨迹及物体网格。",
+      "evidence": [
+        "docs/superpowers/plans/2026-11-30-dexjoco-environment.md",
+        "runs/environment/packages.json",
+        "runs/environment/restore-verification.log"
+      ],
+      "fields": {
+        "类型": "仿真 worker",
+        "解释器": "Python 3.11.16",
+        "关键依赖": "dexjoco 0.0.1 · mujoco 3.4.0",
+        "包清单": "37 个已安装包，与恢复清单逐项比对一致。",
+        "核对日期": "2026-12-01"
+      }
+    },
+    {
+      "id": "env-dmcontrol",
+      "title": "DeepMind Control Suite",
+      "status": "已部署",
+      "summary": "运行经典连续控制和 Kinova Jaco 操作任务。",
+      "evidence": [
+        "docs/superpowers/plans/2026-11-30-dmcontrol-environment.md",
+        "runs/environment/packages.json",
+        "runs/environment/restore-verification.log"
+      ],
+      "fields": {
+        "类型": "仿真 worker",
+        "解释器": "Python 3.12.13",
+        "关键依赖": "dm-control 1.0.47 · mujoco 3.14.0",
+        "包清单": "27 个已安装包，与恢复清单逐项比对一致。",
+        "核对日期": "2026-12-01",
+        "安装验收文档记录": "reacher-hard 和 jaco-lift-brick 两个 Oracle 任务通过。独立验收目录已清理。"
+      }
+    },
+    {
+      "id": "env-embodied-playground",
+      "title": "Embodied Playground",
+      "status": "已部署",
+      "summary": "运行 Panda 操作任务，使用本地校验的场景与资产。",
+      "evidence": [
+        "docs/superpowers/plans/2026-11-30-embodied-playground-environment.md",
+        "runs/environment/packages.json",
+        "runs/environment/restore-verification.log"
+      ],
+      "fields": {
+        "类型": "仿真 worker",
+        "解释器": "Python 3.11.16",
+        "关键依赖": "mujoco 3.3.7 · gymnasium 1.2.1",
+        "包清单": "14 个已安装包，与恢复清单逐项比对一致。",
+        "核对日期": "2026-12-01"
+      }
+    },
+    {
+      "id": "env-humanoidbench",
+      "title": "HumanoidBench",
+      "status": "已部署",
+      "summary": "加载人形机器人场景和 Unitree 步态策略。",
+      "evidence": [
+        "docs/superpowers/plans/2026-11-30-humanoidbench-environment.md",
+        "runs/environment/packages.json",
+        "runs/environment/restore-verification.log"
+      ],
+      "fields": {
+        "类型": "仿真 worker",
+        "解释器": "Python 3.11.16",
+        "关键依赖": "humanoid-bench 0.2 · dm-control 1.0.20 · mujoco 3.1.6",
+        "包清单": "32 个已安装包，与恢复清单逐项比对一致。",
+        "核对日期": "2026-12-01"
+      }
+    },
+    {
+      "id": "env-maniskill",
+      "title": "ManiSkill",
+      "status": "已部署",
+      "summary": "使用 SAPIEN 与 Vulkan 离屏渲染运行 Panda 操作任务。",
+      "evidence": [
+        "docs/superpowers/plans/2026-11-30-maniskill-environment.md",
+        "runs/environment/packages.json",
+        "runs/environment/restore-verification.log"
+      ],
+      "fields": {
+        "类型": "仿真 worker",
+        "解释器": "Python 3.12.13",
+        "关键依赖": "mani-skill 3.0.1 · sapien 3.0.3 · torch 2.14.0+cpu",
+        "包清单": "81 个已安装包，与恢复清单逐项比对一致。",
+        "核对日期": "2026-12-01"
+      }
+    },
+    {
+      "id": "env-metadrive",
+      "title": "MetaDrive",
+      "status": "已部署",
+      "summary": "运行 driving 套件的程序化驾驶场景与终点判分。",
+      "evidence": [
+        "docs/superpowers/plans/2026-11-30-metadrive-environment.md",
+        "runs/environment/packages.json",
+        "runs/environment/restore-verification.log"
+      ],
+      "fields": {
+        "类型": "仿真 worker",
+        "解释器": "Python 3.11.16",
+        "关键依赖": "metadrive-simulator 0.4.3 · panda3d 1.10.13",
+        "包清单": "53 个已安装包，与恢复清单逐项比对一致。",
+        "核对日期": "2026-12-01",
+        "安装验收文档记录": "两项 Oracle 任务均 reward=1、无异常。原始验收目录已清理。"
+      }
+    },
+    {
+      "id": "env-myosuite",
+      "title": "MyoSuite",
+      "status": "已部署",
+      "summary": "运行动力学肌骨模型、手部操控与关节姿态任务。",
+      "evidence": [
+        "docs/superpowers/plans/2026-11-30-myosuite-environment.md",
+        "runs/environment/packages.json",
+        "runs/environment/restore-verification.log"
+      ],
+      "fields": {
+        "类型": "仿真 worker",
+        "解释器": "Python 3.11.16",
+        "关键依赖": "myosuite 2.12.2 · mujoco 3.6.0",
+        "包清单": "27 个已安装包，与恢复清单逐项比对一致。",
+        "核对日期": "2026-12-01",
+        "安装验收文档记录": "elbow-pose 和 hand-key-turn 两个 Oracle 任务通过。独立验收目录已清理。"
+      }
+    },
+    {
+      "id": "env-rlebench",
+      "title": "RLE-Bench",
+      "status": "已部署",
+      "summary": "运行基于 RoboCasa 与 robosuite 的桌面评测。",
+      "evidence": [
+        "docs/superpowers/plans/2026-11-30-rlebench-environment.md",
+        "runs/environment/packages.json",
+        "runs/environment/restore-verification.log"
+      ],
+      "fields": {
+        "类型": "仿真 worker",
+        "解释器": "Python 3.12.13",
+        "关键依赖": "robocasa 1.0.1 · robosuite 1.5.2 · mujoco 3.3.1",
+        "包清单": "27 个已安装包，与恢复清单逐项比对一致。",
+        "核对日期": "2026-12-01"
+      }
+    },
+    {
+      "id": "env-robocasa",
+      "title": "RoboCasa",
+      "status": "已部署",
+      "summary": "复现带场景布局记录的厨房操作任务。",
+      "evidence": [
+        "docs/superpowers/plans/2026-11-30-robocasa-environment.md",
+        "runs/environment/packages.json",
+        "runs/environment/restore-verification.log"
+      ],
+      "fields": {
+        "类型": "仿真 worker",
+        "解释器": "Python 3.12.13",
+        "关键依赖": "robocasa 1.0.1 · robosuite 1.5.2 · mujoco 3.3.1",
+        "包清单": "26 个已安装包，与恢复清单逐项比对一致。",
+        "核对日期": "2026-12-01"
+      }
+    },
+    {
+      "id": "env-yam",
+      "title": "YAM",
+      "status": "已部署",
+      "summary": "使用 Dream Labs 场景运行双臂操作、放置及布局变体。",
+      "evidence": [
+        "docs/superpowers/plans/2026-11-30-yam-environment.md",
+        "runs/environment/packages.json",
+        "runs/environment/restore-verification.log"
+      ],
+      "fields": {
+        "类型": "仿真 worker",
+        "解释器": "Python 3.12.13",
+        "关键依赖": "dreamlabs 1.0.0 · mujoco 3.16.0",
+        "包清单": "12 个已安装包，与恢复清单逐项比对一致。",
+        "核对日期": "2026-12-01"
+      }
+    },
+    {
+      "id": "env-molmoact2",
+      "title": "MolmoAct2 推理环境",
+      "status": "已部署",
+      "summary": "RTX 3090 离线策略部署，已保留本机闭环验收记录。",
+      "evidence": [
+        ".cache/molmoact2-3090/env/pyvenv.cfg",
+        "tools/ops/serve_molmoact2.sh",
+        "docs/molmoact2.md",
+        "runs/vla/molmoact2/deployment-20261201/acceptance-trk_fowi/summary.json"
+      ],
+      "fields": {
+        "类型": "GPU 推理环境",
+        "解释器": "Python 3.12.13",
+        "关键依赖": "lerobot 0.6.2 · torch 2.11.0+cu128 · transformers 5.5.4",
+        "硬件": "GeForce RTX 3090 · 24 GiB",
+        "驱动": "570.172.08",
+        "核对日期": "2026-12-01"
+      }
+    },
+    {
+      "id": "env-evo1",
+      "title": "EVO1 推理环境",
+      "status": "已部署",
+      "summary": "RTX 3090 离线策略部署，已保留本机闭环验收记录。",
+      "evidence": [
+        ".cache/evo1-3090/env/pyvenv.cfg",
+        "tools/ops/serve_evo1.sh",
+        "docs/vla.md",
+        "runs/vla/evo1/deployment-20261201/acceptance-hf2vp0m7/summary.json"
+      ],
+      "fields": {
+        "类型": "GPU 推理环境",
+        "解释器": "Python 3.12.13",
+        "关键依赖": "lerobot 0.6.2 · torch 2.11.0+cu128 · transformers 5.5.4",
+        "硬件": "GeForce RTX 3090 · 24 GiB",
+        "驱动": "570.172.08",
+        "核对日期": "2026-12-01"
+      }
+    },
+    {
+      "id": "env-vla-jepa",
+      "title": "VLA-JEPA 推理环境",
+      "status": "已部署",
+      "summary": "RTX 3090 离线策略部署，已保留本机闭环验收记录。",
+      "evidence": [
+        ".cache/vla-jepa-3090/env/pyvenv.cfg",
+        "tools/ops/serve_vla_jepa.sh",
+        "docs/vla.md",
+        "runs/vla/vla-jepa/deployment-20261201/acceptance-do133o6r/summary.json"
+      ],
+      "fields": {
+        "类型": "GPU 推理环境",
+        "解释器": "Python 3.12.13",
+        "关键依赖": "lerobot 0.6.2 · torch 2.11.0+cu128 · transformers 5.5.4",
+        "硬件": "GeForce RTX 3090 · 24 GiB",
+        "驱动": "570.172.08",
+        "核对日期": "2026-12-01"
+      }
+    },
+    {
+      "id": "env-pi0",
+      "title": "π0 推理环境",
+      "status": "已部署",
+      "summary": "RTX 3090 离线策略部署，已保留本机闭环验收记录。",
+      "evidence": [
+        ".cache/pi0-3090/env/pyvenv.cfg",
+        "tools/ops/serve_pi0.sh",
+        "docs/vla.md",
+        "runs/vla/pi0/deployment-20261201/acceptance-gk34n0au/summary.json"
+      ],
+      "fields": {
+        "类型": "GPU 推理环境",
+        "解释器": "Python 3.12.13",
+        "关键依赖": "lerobot 0.6.2 · torch 2.11.0+cu128 · transformers 5.5.4",
+        "硬件": "GeForce RTX 3090 · 24 GiB",
+        "驱动": "570.172.08",
+        "核对日期": "2026-12-01"
+      }
+    },
+    {
+      "id": "env-smolvla",
+      "title": "SmolVLA 推理环境",
+      "status": "已部署",
+      "summary": "RTX 3090 离线策略部署，已保留本机闭环验收记录。",
+      "evidence": [
+        ".cache/smolvla-3090/env/pyvenv.cfg",
+        "tools/ops/serve_smolvla.sh",
+        "docs/superpowers/plans/2026-11-30-smolvla-deployment.md",
+        "runs/smolvla-local-e2e-qMCoK4YV/run_log.jsonl"
+      ],
+      "fields": {
+        "类型": "GPU 推理环境",
+        "解释器": "Python 3.12.13",
+        "关键依赖": "lerobot 0.6.2 · torch 2.11.0+cu128 · transformers 5.5.4",
+        "硬件": "GeForce RTX 3090 · 24 GiB",
+        "驱动": "570.172.08",
+        "核对日期": "2026-12-01",
+        "GPU 热请求 P50 / P95（首次启动）": "0.533 / 0.650 秒，20 次合成双相机请求，服务端延迟。",
+        "GPU 热请求 P50 / P95（离线重启）": "0.509 / 0.564 秒，20 次合成双相机请求，服务端延迟。"
+      }
+    },
+    {
+      "id": "env-vla-http",
+      "title": "VLA HTTP 依赖环境",
+      "status": "已安装",
+      "summary": "独立的 FastAPI 与 Uvicorn 环境，供 HTTP 接口开发和测量。",
+      "evidence": [
+        ".cache/vla-http/pyvenv.cfg"
+      ],
+      "fields": {
+        "类型": "HTTP 工具环境",
+        "解释器": "Python 3.12.13",
+        "关键依赖": "FastAPI 0.165.0 · Uvicorn 0.55.0",
+        "核对日期": "2026-12-01"
+      }
+    }
+  ],
+  "baselines": [
+    {
+      "id": "bl-molmoact2",
+      "title": "MolmoAct2",
+      "status": "已验证",
+      "summary": "LIBERO 视觉语言动作策略，单次执行 10 个七维动作。",
+      "evidence": [
+        "tools/ops/serve_molmoact2.sh",
+        "docs/molmoact2.md",
+        "runs/vla/molmoact2/deployment-20261201/acceptance-trk_fowi/summary.json"
+      ],
+      "fields": {
+        "类型": "VLA 策略",
+        "检查点": "MolmoAct2-LIBERO-LeRobot",
+        "模型修订": "f0c5a956",
+        "执行接口": "molmoact2",
+        "验收范围": "两项已记录任务，各 1 次。",
+        "libero-spatial-1": "奖励 1，105 步",
+        "libero-object-0": "奖励 1，132 步"
+      },
+      "environmentId": "env-molmoact2"
+    },
+    {
+      "id": "bl-evo1",
+      "title": "EVO1",
+      "status": "已验证",
+      "summary": "LIBERO 视觉语言动作策略，单次执行 10 个七维动作。",
+      "evidence": [
+        "tools/ops/serve_evo1.sh",
+        "docs/vla.md",
+        "runs/vla/evo1/deployment-20261201/acceptance-hf2vp0m7/summary.json"
+      ],
+      "fields": {
+        "类型": "VLA 策略",
+        "检查点": "zuoxingdong/evo1_libero",
+        "模型修订": "515921f4",
+        "执行接口": "vla",
+        "验收范围": "两项已记录任务，各 1 次。",
+        "libero-spatial-1": "奖励 1，102 步",
+        "libero-object-0": "奖励 1，140 步"
+      },
+      "environmentId": "env-evo1"
+    },
+    {
+      "id": "bl-vla-jepa",
+      "title": "VLA-JEPA",
+      "status": "已验证",
+      "summary": "LIBERO 视觉语言动作策略，单次执行 7 个七维动作。",
+      "evidence": [
+        "tools/ops/serve_vla_jepa.sh",
+        "docs/vla.md",
+        "runs/vla/vla-jepa/deployment-20261201/acceptance-do133o6r/summary.json"
+      ],
+      "fields": {
+        "类型": "VLA 策略",
+        "检查点": "lerobot/VLA-JEPA-LIBERO",
+        "模型修订": "735d9f69",
+        "执行接口": "vla",
+        "验收范围": "两项已记录任务，各 1 次。",
+        "libero-spatial-1": "奖励 1，102 步",
+        "libero-object-0": "奖励 1，127 步"
+      },
+      "environmentId": "env-vla-jepa"
+    },
+    {
+      "id": "bl-pi0",
+      "title": "π0",
+      "status": "已验证",
+      "summary": "LIBERO 视觉语言动作策略，单次执行 10 个七维动作。",
+      "evidence": [
+        "tools/ops/serve_pi0.sh",
+        "docs/vla.md",
+        "runs/vla/pi0/deployment-20261201/acceptance-gk34n0au/summary.json"
+      ],
+      "fields": {
+        "类型": "VLA 策略",
+        "检查点": "lerobot/pi0_libero_finetuned_v044",
+        "模型修订": "45dcc8fc",
+        "执行接口": "vla",
+        "验收范围": "两项已记录任务，各 1 次。",
+        "libero-spatial-1": "奖励 1，111 步",
+        "libero-object-0": "奖励 0，279 步"
+      },
+      "environmentId": "env-pi0"
+    },
+    {
+      "id": "bl-smolvla",
+      "title": "SmolVLA",
+      "status": "已验证",
+      "summary": "LIBERO 视觉语言动作策略，单次执行 10 个七维动作。",
+      "evidence": [
+        "tools/ops/serve_smolvla.sh",
+        "docs/superpowers/plans/2026-11-30-smolvla-deployment.md",
+        "runs/smolvla-local-e2e-qMCoK4YV/run_log.jsonl"
+      ],
+      "fields": {
+        "类型": "VLA 策略",
+        "检查点": "HuggingFaceVLA/smolvla_libero",
+        "模型修订": "6721902b",
+        "执行接口": "vla",
+        "验收范围": "两项已记录任务，各 1 次。",
+        "libero-object-0": "奖励 0，279 步",
+        "libero-spatial-1": "奖励 1，99 步"
+      },
+      "environmentId": "env-smolvla"
+    },
+    {
+      "id": "bl-gpt-6.2-astra",
+      "title": "Codex · gpt-6.2-astra",
+      "status": "已验证",
+      "summary": "通过 Codex harness 操控模拟器，在多个任务套件留下逐次试验与裁判记录。",
+      "evidence": [
+        "runs/arc-style-codex/arc-mirror__codex__d3405c/config.json",
+        "runs/arc-style-codex/run_log.jsonl",
+        "docs/run-agents.md"
+      ],
+      "fields": {
+        "类型": "编码智能体",
+        "模型": "gpt-6.2-astra",
+        "执行接口": "codex",
+        "判分依据": "仿真器最终状态、运行结果与 verifier 奖励。"
+      },
+      "environmentId": "env-robouse"
+    },
+    {
+      "id": "bl-gpt-6-luna",
+      "title": "Codex · gpt-6-luna",
+      "status": "已验证",
+      "summary": "通过 Codex harness 操控模拟器，在多个任务套件留下逐次试验与裁判记录。",
+      "evidence": [
+        "runs/codex/gpt-6-luna/arc-style-codex/arc-colour-to-pad__codex__7aad74/config.json",
+        "runs/codex/gpt-6-luna/arc-style-codex/run_log.jsonl",
+        "docs/run-agents.md"
+      ],
+      "fields": {
+        "类型": "编码智能体",
+        "模型": "gpt-6-luna",
+        "执行接口": "codex",
+        "判分依据": "仿真器最终状态、运行结果与 verifier 奖励。"
+      },
+      "environmentId": "env-robouse"
+    },
+    {
+      "id": "bl-oracle",
+      "title": "Oracle 参考策略",
+      "status": "已验证",
+      "summary": "使用任务随附的参考解对仿真器、动作通路和成功判定做正对照。",
+      "evidence": [
+        "runs/capx-install-check.0ngyQgA4/oracle/run_log.jsonl",
+        "src/robouse/harnesses/__init__.py",
+        "docs/superpowers/plans/2026-11-30-capx-environment.md"
+      ],
+      "fields": {
+        "类型": "正对照",
+        "执行接口": "oracle",
+        "使用条件": "按任务设计选择匹配的仿真环境。"
+      },
+      "environmentId": "env-robouse"
+    },
+    {
+      "id": "bl-noop",
+      "title": "No-op 空动作",
+      "status": "已记录",
+      "summary": "直接结束 episode 的负对照。YAM 的本机验收文档记录了这项检查，独立试验目录已清理。",
+      "evidence": [
+        "docs/superpowers/plans/2026-11-30-yam-environment.md",
+        "src/robouse/harnesses/__init__.py"
+      ],
+      "fields": {
+        "类型": "负对照",
+        "执行接口": "noop",
+        "历史依据": "YAM 安装验收记录及负对照协议。"
+      },
+      "environmentId": "env-robouse"
+    }
+  ],
+  "ideas": [
+    {
+      "id": "idea-pi0-object",
+      "title": "π0 在物体任务上的失分能否复现？",
+      "status": "待验证",
+      "summary": "一轮本机验收中，π0 在 spatial-1 得到奖励 1，在 object-0 得到奖励 0。建议按相同种子配对复测，再判断差异能否复现。",
+      "evidence": [
+        "docs/vla.md",
+        "runs/vla/pi0/deployment-20261201/acceptance-gk34n0au/summary.json"
+      ],
+      "fields": {
+        "来源": "基于既有验收记录提出的研究建议",
+        "假设": "object-0 的失败在不同初始布局下重复出现。",
+        "证据缺口": "现有双任务各执行一次，无法估计种子间变化。",
+        "方向": "策略泛化与复现"
+      },
+      "baselineId": "bl-pi0"
+    }
+  ],
+  "designs": [
+    {
+      "id": "design-vla-libero-acceptance",
+      "title": "LIBERO 双任务闭环验收",
+      "status": "已执行",
+      "summary": "在所记录的 LIBERO 图像上验证动作块，再用同一组空间与物体任务检查四种 VLA 的闭环执行。",
+      "evidence": [
+        "docs/vla.md",
+        "docs/molmoact2.md",
+        "runs/vla/evo1/deployment-20261201/acceptance-hf2vp0m7/summary.json",
+        "runs/vla/molmoact2/deployment-20261201/acceptance-trk_fowi/summary.json",
+        "runs/vla/pi0/deployment-20261201/acceptance-gk34n0au/summary.json",
+        "runs/vla/vla-jepa/deployment-20261201/acceptance-do133o6r/summary.json"
+      ],
+      "fields": {
+        "来源": "已有部署验收协议",
+        "评测对象": "MolmoAct2、EVO1、VLA-JEPA、π0",
+        "任务": "libero-spatial-1、libero-object-0",
+        "控制条件": "同一台 RTX 3090、LIBERO 仿真、离线检查点与 bubblewrap 沙箱。",
+        "指标": "HTTP 动作块维度与有限性、重置行为、逐任务奖励、仿真步数。",
+        "范围": "每种策略各两次闭环 trial。"
+      },
+      "environmentId": "env-libero"
+    },
+    {
+      "id": "design-yam-controls",
+      "title": "YAM 九任务正负对照",
+      "status": "已记录",
+      "summary": "对 9 个任务分别运行 Oracle 与 No-op，核查成功判定和初始状态。安装记录确认已完成验收，原始对照日志已清理。",
+      "evidence": [
+        "docs/superpowers/plans/2026-11-30-yam-environment.md"
+      ],
+      "fields": {
+        "来源": "已有本机安装验收",
+        "任务": "3 种水果操作，每种各 3 个布局。",
+        "对照": "每题分别运行一次 Oracle 与 No-op。",
+        "验收指标": "Oracle 9/9 有奖励、No-op 0/9 有奖励，两组均无异常。"
+      },
+      "baselineId": "bl-oracle",
+      "environmentId": "env-yam"
+    },
+    {
+      "id": "design-pi0-paired",
+      "title": "π0 配对种子复测",
+      "status": "草案",
+      "summary": "固定检查点和控制设置，用同一组种子复测空间与物体任务。此方案为研究建议，尚未运行。",
+      "evidence": [
+        "docs/vla.md",
+        "tasks/libero/libero-object-0/task.md",
+        "tasks/libero/libero-spatial-1/task.md"
+      ],
+      "fields": {
+        "来源": "建议实验设计",
+        "自变量": "任务（spatial-1、object-0）与初始布局。",
+        "控制条件": "固定 π0 检查点、动作块长度、相机、步数上限与设备，各任务使用同一组可用初态。",
+        "实验步骤": "预检 seed 对初态的影响，记录实际初态编号。各取 5 个不同初态，每个初态独立执行一次。",
+        "指标": "逐次奖励、成功率、终止原因与步数，技术异常单列。",
+        "结果记录": "保留每次配置及裁判结果，复查失败录像。"
+      },
+      "baselineId": "bl-pi0",
+      "environmentId": "env-libero",
+      "ideaId": "idea-pi0-object"
+    }
+  ]
+}
