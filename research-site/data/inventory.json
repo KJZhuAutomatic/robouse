@@ -546,6 +546,42 @@
         "历史依据": "YAM 安装验收记录及负对照协议。"
       },
       "environmentId": "env-robouse"
+    },
+    {
+      "id": "bl-groot-n1.7",
+      "title": "GR00T N1.7",
+      "status": "已验证",
+      "summary": "已完成 LIBERO 40 项、LIBERO-90 与 LIBERO-PRO 分组评测。",
+      "evidence": [
+        "runs/vla/groot-n1.7/robouse-libero-90-90-vla/job.json",
+        "runs/vla/groot-n1.7/robouse-libero-pro-73-vla/job.json",
+        "runs/vla/groot-n1.7/robouse-libero-remaining-30-vla/job.json",
+        "runs/vla/groot-n1.7/robouse-libero-spatial-10-vla/job.json"
+      ],
+      "fields": {
+        "类型": "VLA 策略",
+        "运行模型标识": "lerobot/groot_n1.7_libero",
+        "执行接口": "vla"
+      },
+      "environmentId": "env-libero"
+    },
+    {
+      "id": "bl-openvla",
+      "title": "OpenVLA",
+      "status": "已验证",
+      "summary": "已完成 LIBERO 40 项、LIBERO-90 与 LIBERO-PRO 分组评测。",
+      "evidence": [
+        "runs/vla/openvla/robouse-libero-90-90-vla/job.json",
+        "runs/vla/openvla/robouse-libero-pro-73-vla/job.json",
+        "runs/vla/openvla/robouse-libero-remaining-30-vla/job.json",
+        "runs/vla/openvla/robouse-libero-spatial-10-vla/job.json"
+      ],
+      "fields": {
+        "类型": "VLA 策略",
+        "运行模型标识": "openvla/openvla-7b-libero",
+        "执行接口": "vla"
+      },
+      "environmentId": "env-libero"
     }
   ],
   "ideas": [
